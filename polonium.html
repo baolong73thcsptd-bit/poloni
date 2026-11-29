@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poloni (Polonium - Po) | Nguyên Tố Hóa Học Số 84 & Mô Phỏng Phân Rã Alpha</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#080c14',
+                        cherenkov: {
+                            DEFAULT: '#38bdf8',
+                            deep: '#0284c7',
+                            glow: '#7dd3fc',
+                        },
+                        radiant: {
+                            DEFAULT: '#a855f7',
+                            bright: '#c084fc',
+                        },
+                        slate: {
+                            850: '#111827',
+                            900: '#0d1320',
+                            950: '#080c14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-cherenkov selection:text-slate-950">
+
+    <!-- 1. Thanh điều hướng (Navbar) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-cherenkov/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Tên trang: 84 Po — Polonium -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cherenkov/25 via-radiant/20 to-slate-900 border border-cherenkov/60 flex flex-col items-center justify-center shadow-[0_0_16px_rgba(56,189,248,0.3)] group-hover:border-radiant-bright transition-all">
+                        <span class="text-[10px] font-mono leading-none text-cherenkov-glow font-bold">84</span>
+                        <span class="text-base font-extrabold leading-tight text-white">Po</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-cherenkov-glow via-white to-radiant-bright leading-none">
+                                84 Po — Polonium
+                            </span>
+                            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-cherenkov/15 text-cherenkov-glow border border-cherenkov/35">
+                                <span class="w-1.5 h-1.5 rounded-full bg-cherenkov animate-pulse"></span>
+                                α ~5.3 MeV
+                            </span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-medium">Á kim phóng xạ • Nhóm 16 (Chalcogen)</span>
+                    </div>
+                </a>
+
+                <!-- Các liên kết điều hướng cuộn mượt -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#tong-quan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cherenkov-glow hover:bg-slate-900 transition-all">Tổng quan</a>
+                    <a href="#nguyen-tu-phan-ra" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cherenkov-glow hover:bg-slate-900 transition-all">Nguyên tử &amp; Phân rã α</a>
+                    <a href="#phong-thi-nghiem" class="px-3 py-2 rounded-lg text-sm font-medium text-cherenkov-glow hover:text-white bg-cherenkov/10 border border-cherenkov/30 transition-all flex items-center gap-1.5">
+                        <i data-lucide="activity" class="w-4 h-4 text-cherenkov"></i> Phòng thí nghiệm ảo
+                    </a>
+                    <a href="#tinh-chat-ung-dung" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900 transition-all">Tính chất &amp; Ứng dụng</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none" aria-label="Mở menu điều hướng">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#tong-quan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cherenkov-glow">1. Tổng quan &amp; Thông số chuẩn</a>
+            <a href="#nguyen-tu-phan-ra" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cherenkov-glow">2. Nguyên tử &amp; Phân rã α</a>
+            <a href="#phong-thi-nghiem" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-cherenkov-glow hover:bg-slate-800">3. Phòng thí nghiệm ảo</a>
+            <a href="#tinh-chat-ung-dung" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">4. Tính chất &amp; Ứng dụng</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Hero (Tổng quan & Bảng thông số lý - hóa) -->
+    <section id="tong-quan" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Hào quang bức xạ xanh Cherenkov & tím phóng xạ -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-cherenkov/12 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-radiant/12 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Giới thiệu lịch sử khám phá & đặc tính phát xạ alpha -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cherenkov/40 text-cherenkov-glow text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(56,189,248,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-cherenkov animate-ping"></span>
+                        84 Po • Á kim phóng xạ • Nhóm 16 (Chalcogen)
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Poloni <span class="text-transparent bg-clip-text bg-gradient-to-r from-cherenkov-glow via-cherenkov to-radiant-bright">(Polonium - Po)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Poloni</strong> là nguyên tố hóa học có số hiệu nguyên tử <strong class="text-cherenkov-glow font-mono">84</strong>, được <strong class="text-white">Marie Skłodowska-Curie</strong> và <strong class="text-white">Pierre Curie</strong> khám phá vào tháng <span class="font-mono text-cherenkov-glow">7/1898</span> khi chiết tách từ quặng uraninit (pitchblende). Hai ông đặt tên nguyên tố theo <em class="text-radiant-bright">Polonia</em> — tên Latinh của Ba Lan, quê hương của Marie Curie — nhằm gửi gắm thông điệp về sự tồn tại độc lập của đất nước.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Poloni là nguyên tố đầu tiên được phát hiện nhờ tính phóng xạ. Đồng vị đặc trưng nhất của nó là <strong class="text-white font-mono">²¹⁰Po</strong>, phát xạ hạt alpha (<span class="font-mono text-cherenkov-glow">⁴He²⁺</span>) năng lượng cao khoảng <strong class="text-cherenkov-glow font-mono">~5.3 MeV</strong> với tốc độ ion hóa cực lớn, khiến nó tỏa nhiệt mạnh (~140 W/g) nhưng có quãng chạy rất ngắn trong vật chất đặc.
+                    </p>
+
+                    <!-- 3 Thẻ thông tin nổi bật -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="bg-slate-900/90 border border-cherenkov/30 rounded-2xl p-4 hover:border-cherenkov/60 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Năng lượng hạt α (²¹⁰Po)</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-cherenkov-glow">~5.30 MeV</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Vận tốc đầu ~1.6 × 10⁷ m/s</div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-radiant/30 rounded-2xl p-4 hover:border-radiant/60 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Chu kỳ bán rã (²¹⁰Po)</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-radiant-bright">138.376 ngày</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Phân rã α tạo đồng vị bền ²⁰⁶Pb</div>
+                        </div>
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 hover:border-cherenkov/40 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Cấu trúc tinh thể (α-Po)</div>
+                            <div class="text-xs sm:text-sm font-bold text-white">Lập phương đơn giản</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Nguyên tố hiếm có mạng Simple Cubic</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thẻ ô nguyên tố chuẩn & Bảng thông số lý - hóa -->
+                <div class="lg:col-span-5">
+                    <div class="bg-gradient-to-b from-slate-900 to-slate-900/95 border border-cherenkov/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_45px_rgba(56,189,248,0.16)] relative overflow-hidden">
+                        <!-- Dải phát sáng xanh Cherenkov & tím bức xạ -->
+                        <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-cherenkov-deep via-cherenkov to-radiant"></div>
+
+                        <!-- Thẻ Ô Nguyên Tố Bảng Tuần Hoàn [84 Po] -->
+                        <div class="flex items-center justify-between bg-obsidian/95 border border-cherenkov/35 rounded-2xl p-5 mb-6 relative overflow-hidden shadow-inner">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-radiant/25 via-cherenkov/20 to-transparent rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-cherenkov-glow">84</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/30">Á kim phóng xạ</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-cherenkov-glow to-radiant-bright block my-1 drop-shadow-[0_0_14px_rgba(56,189,248,0.45)]">Po</span>
+                                <span class="text-sm font-semibold text-white block">Polonium (Poloni)</span>
+                                <span class="text-xs font-mono text-slate-400">Nhóm 16 • Chu kỳ 6 • Khối p</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">~209 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>18</div>
+                                <div class="text-cherenkov-glow font-bold">6</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng thông số lý - hóa chuẩn xác -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-cherenkov-glow mb-3 flex items-center gap-2">
+                            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                            Thông số kỹ thuật lý – hóa chuẩn
+                        </h3>
+
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Số hiệu nguyên tử</span>
+                                <span class="font-mono font-bold text-white">84</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nguyên tử khối chuẩn</span>
+                                <span class="font-mono font-semibold text-cherenkov-glow">~209 u (đồng vị bền nhất ²⁰⁹Po: 208.98 u)</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono text-xs font-semibold text-white">[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nhóm / Chu kỳ</span>
+                                <span class="font-semibold text-slate-200">Nhóm 16 (Chalcogen) • Chu kỳ 6</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Khối lượng riêng (pha α)</span>
+                                <span class="font-mono font-semibold text-cherenkov-glow">~9.32 g/cm³</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy</span>
+                                <span class="font-mono font-semibold text-amber-300">254 °C (527 K)</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Nhiệt độ sôi</span>
+                                <span class="font-mono font-semibold text-amber-300">962 °C (1235 K)</span>
+                            </div>
+                            <div class="py-1.5 flex justify-between items-center">
+                                <span class="text-slate-400">Đồng vị đặc trưng ²¹⁰Po</span>
+                                <span class="font-mono font-bold text-radiant-bright">T₁/₂ = 138.376 ngày (Phân rã α)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D & Mô phỏng phân rã Alpha (210Po -> 206Pb + α) -->
+    <section id="nguyen-tu-phan-ra" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-cherenkov-glow font-mono text-xs font-bold uppercase tracking-widest">Mô phỏng hạt nhân &amp; vỏ nguyên tử 2D</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Poloni &amp; Phân Rã Alpha (<sup>210</sup>Po → <sup>206</sup>Pb + α)</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô hình Bohr 2D trực quan hóa hạt nhân <strong class="text-cherenkov-glow font-mono">²¹⁰Po</strong> (<strong class="text-rose-400">84 proton</strong>, <strong class="text-slate-300">126 neutron</strong>) cùng <strong class="text-white">84 electron</strong> trên 6 lớp vỏ: <span class="font-mono text-cherenkov-glow">2, 8, 18, 32, 18, 6</span>. Nhấp chọn từng lớp vỏ để xem phân lớp và vai trò hóa học, hoặc nhấn kích hoạt <strong class="text-radiant-bright">Phân rã Alpha</strong> để quan sát hạt alpha (<span class="font-mono">2p⁺ + 2n⁰</span>) bứt ra kèm quầng sáng ion hóa xanh Cherenkov.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử & phân rã alpha -->
+                <div class="lg:col-span-7 bg-obsidian border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[500px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái hạt nhân & lớp vỏ trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-slate-900/92 backdrop-blur border border-cherenkov/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-cherenkov-glow" id="atom-status-title">Hạt nhân mẹ ²¹⁰Po (84 p⁺, 126 n⁰) • 84 e⁻</div>
+                            <div class="text-slate-300 mt-0.5" id="atom-status-desc">6 lớp vỏ: K(2), L(8), M(18), N(32), O(18), P(6)</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển mô phỏng nguyên tử & phân rã alpha -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="alphaDecayBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cherenkov-deep via-cherenkov to-radiant hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-[0_0_22px_rgba(56,189,248,0.4)]">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                                <span id="alphaDecayBtnText">Phân rã Alpha (²¹⁰Po → ²⁰⁶Pb + α)</span>
+                            </button>
+                            <button id="toggleAtomAnimBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                <i data-lucide="pause" class="w-4 h-4"></i>
+                                <span>Tạm dừng</span>
+                            </button>
+                        </div>
+
+                        <!-- Thanh trượt điều chỉnh tốc độ quay -->
+                        <div class="flex items-center gap-2 text-xs text-slate-400">
+                            <label for="atomSpeedRange" class="font-medium">Tốc độ quay:</label>
+                            <input id="atomSpeedRange" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-cherenkov cursor-pointer">
+                            <span id="atomSpeedValue" class="font-mono text-cherenkov-glow w-8">1.0x</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân, 6 lớp electron & thông số phân rã -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân & Biến đổi sau phân rã α -->
+                    <div class="bg-obsidian border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-cherenkov to-radiant"></span>
+                                <span id="nucleus-heading">Hạt nhân ²¹⁰Po</span>
+                            </h3>
+                            <span id="nucleus-badge" class="text-[11px] font-mono px-2 py-0.5 rounded bg-cherenkov/15 text-cherenkov-glow border border-cherenkov/30">Z = 84 • A = 210</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-slate-900 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div id="proton-count-display" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">84</div>
+                                <div id="proton-sub-display" class="text-[11px] text-slate-500">Điện tích hạt nhân +84</div>
+                            </div>
+                            <div class="bg-slate-900 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div id="neutron-count-display" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">126</div>
+                                <div id="neutron-sub-display" class="text-[11px] text-slate-500">Tổng nucleon = 210</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 6 lớp vỏ tương tác -->
+                    <div class="bg-obsidian border border-slate-800 rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">6 Lớp Vỏ Electron (84 e⁻)</h3>
+                            <button id="resetShellSelectBtn" type="button" class="text-xs text-cherenkov-glow hover:text-white font-medium">Bỏ chọn lớp</button>
+                        </div>
+                        <div id="shell-list" class="grid grid-cols-2 gap-2">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+
+                        <!-- Thông tin số electron, phân lớp & vai trò hóa học của lớp đang chọn -->
+                        <div id="shell-chem-role" class="mt-4 p-3.5 rounded-xl bg-slate-900 border border-cherenkov/25 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-cherenkov-glow block mb-1">Lớp P (n=6 • Hóa trị) — 6 electron (<span class="font-mono">6s² 6p⁴</span>):</strong>
+                            Giống các nguyên tố nhóm 16 (O, S, Se, Te), Poloni có 6 electron hóa trị dễ tạo hợp chất số oxi hóa <span class="font-mono text-white">-2, +2, +4, +6</span> (như polonua <span class="font-mono text-cherenkov-glow">Po²⁻</span>, đioxit <span class="font-mono">PoO₂</span>, tetraclorua <span class="font-mono">PoCl₄</span>).
+                        </div>
+                    </div>
+
+                    <!-- Thông số phân rã α & đặc điểm quãng chạy -->
+                    <div class="bg-radiant/10 border border-radiant/35 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed space-y-1.5">
+                        <div class="font-bold text-radiant-bright flex items-center gap-1.5">
+                            <i data-lucide="info" class="w-4 h-4"></i>
+                            Thông số phân rã Alpha của ²¹⁰Po (T₁/₂ = 138.4 ngày)
+                        </div>
+                        <p>
+                            Hạt alpha (<span class="font-mono text-white">⁴He²⁺</span>) mang điện tích +2 và khối lượng lớn nên ion hóa mạnh dọc theo quãng đường rất ngắn: chỉ đi được khoảng <strong class="text-cherenkov-glow">3–4 cm trong không khí</strong>, bị chặn hoàn toàn bởi <strong class="text-white">một tờ giấy mỏng hoặc lớp da sừng chết bên ngoài</strong>, nhưng gây tổn thương mô tế bào cực kỳ nghiêm trọng nếu hạt nhân ²¹⁰Po xâm nhập vào bên trong cơ thể.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo tương tác (2 chế độ chuyển đổi) -->
+    <section id="phong-thi-nghiem" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-cherenkov/10 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-cherenkov-glow font-mono text-xs font-bold uppercase tracking-widest">Mô phỏng vật lý hạt nhân 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Bức Xạ Alpha &amp; Chu Kỳ Bán Rã</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Chuyển đổi giữa 2 chế độ mô phỏng để kiểm chứng khả năng che chắn bức xạ alpha và quy luật phân rã phóng xạ theo chu kỳ bán rã của <span class="font-mono text-cherenkov-glow">²¹⁰Po</span>.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl bg-slate-900 border border-slate-800 self-start lg:self-auto gap-1">
+                    <button id="modeShieldBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cherenkov-deep to-cherenkov text-slate-950 shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                        <span>1. Tương tác &amp; Che chắn α</span>
+                    </button>
+                    <button id="modeDecayCurveBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="trending-down" class="w-4 h-4"></i>
+                        <span>2. Đường cong chu kỳ bán rã</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: TƯƠNG TÁC & CHE CHẮN BỨC XẠ ALPHA (210Po) -->
+            <div id="panel-shield-lab" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas mô phỏng chùm hạt alpha & vật liệu chắn -->
+                <div class="lg:col-span-7 bg-obsidian border border-cherenkov/30 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="shield-canvas-wrapper" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="shieldCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <!-- Nhãn thông số đầu dò bức xạ trực tiếp -->
+                        <div class="absolute top-3 left-3 bg-slate-900/92 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs space-y-1 pointer-events-none">
+                            <div class="text-slate-400">Vật liệu chắn: <strong id="shield-active-name" class="text-cherenkov-glow">Không có vật chắn</strong></div>
+                            <div class="text-slate-300">Tín hiệu tới đầu dò: <strong id="detector-rate-label" class="font-mono text-radiant-bright">100% (Phát hiện hạt α ~5.3 MeV)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh nút chọn vật liệu chắn -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Chọn vật liệu đặt giữa nguồn ²¹⁰Po và đầu dò:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button type="button" data-shield="none" class="shield-option-btn px-3 py-2.5 rounded-xl bg-cherenkov/20 border border-cherenkov text-left transition-all">
+                                <div class="text-xs font-bold text-white">Không có vật chắn</div>
+                                <div class="text-[11px] text-cherenkov-glow">Hạt α bay tới đầu dò</div>
+                            </button>
+                            <button type="button" data-shield="paper" class="shield-option-btn px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="text-xs font-bold text-slate-200">Tờ giấy mỏng</div>
+                                <div class="text-[11px] text-slate-400">Chặn ~100% hạt α</div>
+                            </button>
+                            <button type="button" data-shield="skin" class="shield-option-btn px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="text-xs font-bold text-slate-200">Lớp da sừng ngoài</div>
+                                <div class="text-[11px] text-slate-400">Chặn ngoài, nguy hiểm nếu nuốt</div>
+                            </button>
+                            <button type="button" data-shield="aluminum" class="shield-option-btn px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all">
+                                <div class="text-xs font-bold text-slate-200">Tấm nhôm mỏng</div>
+                                <div class="text-[11px] text-slate-400">Chặn hoàn toàn hạt α</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Phân biệt chiếu xạ ngoài vs nhiễm xạ nội -->
+                <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cherenkov/15 border border-cherenkov/35 text-cherenkov-glow text-xs font-mono font-bold">
+                            CƠ CHẾ TƯƠNG TÁC BỨC XẠ ALPHA VỚI VẬT CHẤT
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Vì Sao Hạt Alpha Dễ Bị Chặn Bên Ngoài Nhưng Cực Nguy Hiểm Bên Trong?</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Hạt alpha gồm <span class="font-mono text-white">2 proton + 2 neutron</span> có điện tích <span class="font-mono text-cherenkov-glow">+2</span> và khối lượng lớn gấp ~7.300 lần electron. Khi đi qua vật chất, chúng tương tác tĩnh điện mạnh và làm ion hóa hàng loạt nguyên tử trên đường đi, khiến động năng <span class="font-mono text-radiant-bright">~5.3 MeV</span> cạn kiệt rất nhanh.
+                        </p>
+
+                        <div class="space-y-3 pt-1">
+                            <div class="bg-obsidian border border-emerald-500/30 rounded-2xl p-4">
+                                <div class="text-sm font-bold text-emerald-400 mb-1">Chiếu xạ ngoài (Nguồn ở ngoài cơ thể)</div>
+                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Lớp tế bào chết bên ngoài của da người (lớp sừng) hoặc một tờ giấy mỏng đã đủ cản hạt alpha trước khi chạm tới các mô sống bên dưới.
+                                </p>
+                            </div>
+
+                            <div class="bg-obsidian border border-red-500/40 rounded-2xl p-4">
+                                <div class="text-sm font-bold text-red-400 mb-1">Nhiễm xạ nội (Hít thở, nuốt phải hoặc qua vết thương)</div>
+                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                                    Nếu <span class="font-mono text-white">²¹⁰Po</span> đi vào bên trong cơ thể, hạt alpha giải phóng toàn bộ năng lượng ~5.3 MeV trực tiếp lên các tế bào sống lân cận, phá hủy DNA và cấu trúc phân tử với mật độ tổn thương sinh học rất cao.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: ĐƯỜNG CONG PHÂN RÃ THEO CHU KỲ BÁN RÃ (T1/2 = 138.4 NGÀY) -->
+            <div id="panel-decay-lab" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas biểu đồ phân rã 210Po -> 206Pb -->
+                <div class="lg:col-span-7 bg-obsidian border border-cherenkov/30 rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="decay-canvas-wrapper" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="decayCanvas" class="w-full h-full block rounded-2xl"></canvas>
+                    </div>
+
+                    <!-- Thanh điều khiển chu kỳ bán rã (0 đến 4 chu kỳ) -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="halfLifeSlider" class="text-xs sm:text-sm font-semibold text-slate-200">
+                                Số chu kỳ bán rã (<span class="font-mono text-cherenkov-glow">n</span>):
+                                <span id="halfLifeValue" class="font-mono text-base font-bold text-cherenkov-glow ml-1">1.0 chu kỳ (138.4 ngày)</span>
+                            </label>
+                            <span id="elapsedDaysLabel" class="text-xs font-mono text-radiant-bright">Thời gian trôi qua: 138.4 ngày</span>
+                        </div>
+
+                        <input id="halfLifeSlider" type="range" min="0" max="4" step="0.1" value="1" class="w-full accent-cherenkov cursor-pointer h-2 bg-slate-800 rounded-lg">
+
+                        <!-- Các nút bước nhanh 0, 1, 2, 3, 4 chu kỳ -->
+                        <div class="grid grid-cols-5 gap-2">
+                            <button type="button" data-cycles="0" class="cycle-step-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition-colors">0 T₁/₂<span class="block text-[10px] font-normal text-slate-500">0d</span></button>
+                            <button type="button" data-cycles="1" class="cycle-step-btn py-2 px-2 rounded-xl bg-cherenkov/20 border border-cherenkov text-xs font-mono font-bold text-cherenkov-glow transition-colors">1 T₁/₂<span class="block text-[10px] font-normal text-cherenkov-glow/80">138.4d</span></button>
+                            <button type="button" data-cycles="2" class="cycle-step-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition-colors">2 T₁/₂<span class="block text-[10px] font-normal text-slate-500">276.8d</span></button>
+                            <button type="button" data-cycles="3" class="cycle-step-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition-colors">3 T₁/₂<span class="block text-[10px] font-normal text-slate-500">415.1d</span></button>
+                            <button type="button" data-cycles="4" class="cycle-step-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-mono font-bold text-slate-300 transition-colors">4 T₁/₂<span class="block text-[10px] font-normal text-slate-500">553.5d</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Số liệu còn lại, tích lũy & nhiệt phân rã riêng -->
+                <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-radiant/15 border border-radiant/35 text-radiant-bright text-xs font-mono font-bold">
+                            ĐỊNH LUẬT PHÂN RÃ PHÓNG XẠ: N(t) = N₀ · (1/2)^(t / T₁/₂)
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Diễn Biến Đồng Vị &amp; Nhiệt Phân Rã</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian border border-cherenkov/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²¹⁰Po còn lại</div>
+                                <div id="po-remaining-pct" class="text-2xl font-mono font-bold text-cherenkov-glow mt-1">50.0%</div>
+                                <div id="po-remaining-mass" class="text-xs font-mono text-slate-400 mt-0.5">0.500 g / 1.000 g</div>
+                            </div>
+                            <div class="bg-obsidian border border-radiant/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²⁰⁶Pb tích lũy</div>
+                                <div id="pb-accumulated-pct" class="text-2xl font-mono font-bold text-radiant-bright mt-1">50.0%</div>
+                                <div class="text-xs font-mono text-slate-400 mt-0.5">Đồng vị chì bền</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-obsidian border border-amber-400/30 rounded-2xl p-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-slate-400">Công suất nhiệt phân rã riêng (cho 1 g ²¹⁰Po ban đầu)</span>
+                                <span id="decay-heat-output" class="font-mono text-base font-bold text-amber-300">~70.0 W</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                                Ở thời điểm ban đầu (0 chu kỳ), <strong class="text-amber-300 font-mono">1 gram ²¹⁰Po</strong> tinh khiết tỏa nhiệt khoảng <strong class="text-white font-mono">~140 W/g</strong> — đủ làm nhiệt độ khối kim loại tăng lên trên <strong class="text-amber-300">500 °C</strong> nếu không tản nhiệt, vượt xa điểm nóng chảy <span class="font-mono">254 °C</span> của chính nó.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3.5 text-xs text-slate-400 leading-relaxed">
+                        <strong class="text-white">Lưu ý bảo toàn khối lượng hạt nhân:</strong> Mỗi nguyên tử <span class="font-mono text-cherenkov-glow">²¹⁰Po</span> phân rã tạo 1 hạt nhân <span class="font-mono text-radiant-bright">²⁰⁶Pb</span> và 1 hạt alpha <span class="font-mono text-white">⁴He</span> (khí heli tích lũy khi hạt alpha nhận electron).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất, An toàn phóng xạ & Ứng dụng -->
+    <section id="tinh-chat-ung-dung" class="py-16 bg-slate-900/50 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <!-- Tiêu đề khu vực -->
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-cherenkov-glow font-mono text-xs font-bold uppercase tracking-widest">Hóa lý • Công nghệ hạt nhân • An toàn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất, Ứng Dụng Khoa Học &amp; Kiểm Soát Phóng Xạ</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Khám phá đặc điểm tinh thể học hiếm có, ứng dụng chuyên biệt trong nghiên cứu và công nghiệp, đối chiếu với lân cận bảng tuần hoàn cùng nguyên tắc an toàn hạt nhân.
+                </p>
+            </div>
+
+            <!-- 2 Cột: Tính chất lý - hóa & Ứng dụng khoa học - kỹ thuật -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Cột Tính chất vật lý - hóa học -->
+                <div class="bg-obsidian border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-cherenkov/15 border border-cherenkov/35 flex items-center justify-center text-cherenkov-glow">
+                            <i data-lucide="atom" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Tính Chất Vật Lý &amp; Hóa Học</h3>
+                            <span class="text-xs font-mono text-slate-400">Mạng lập phương đơn giản • Hóa trị nhóm 16</span>
+                        </div>
+                    </div>
+
+                    <ul class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cherenkov-glow font-bold mt-0.5">•</span>
+                            <div>
+                                <strong class="text-white">Cấu trúc tinh thể lập phương đơn giản (α-Po):</strong> Ở nhiệt độ thấp (&lt;~54 °C), Poloni kết tinh theo mạng lập phương đơn giản (Simple Cubic) — một cấu trúc rất hiếm gặp ở các nguyên tố khác ở điều kiện thường; khi nóng hơn chuyển sang pha beta (β-Po) mặt thoi.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cherenkov-glow font-bold mt-0.5">•</span>
+                            <div>
+                                <strong class="text-white">Tự nung nóng do hấp thụ hạt alpha:</strong> Động năng hạt alpha bị giữ lại ngay trong khối kim loại và vật chứa lân cận làm mẫu Poloni tự nóng lên mạnh, đồng thời gây phát sáng yếu trong bóng tối do ion hóa không khí xung quanh.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="text-cherenkov-glow font-bold mt-0.5">•</span>
+                            <div>
+                                <strong class="text-white">Tính chất hóa học tương tự Teluri và Bismuth:</strong> Là á kim thuộc nhóm 16 (chalcogen), Poloni thể hiện nhiều nét tương đồng với Teluri (Te) và phần nào với Bismuth (Bi). Nó dễ tan trong axit loãng (HCl, H₂SO₄ loãng, HNO₃) tạo dung dịch chứa ion <span class="font-mono text-cherenkov-glow">Po²⁺</span> màu hồng nhạt, và tạo hợp chất <span class="font-mono text-white">PoO₂</span>, <span class="font-mono text-white">PoCl₄</span> hoặc <span class="font-mono text-white">H₂Po</span> (kém bền nhiệt hơn H₂Te).
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột Ứng dụng khoa học & kỹ thuật -->
+                <div class="bg-obsidian border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-radiant/15 border border-radiant/35 flex items-center justify-center text-radiant-bright">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Ứng Dụng Khoa Học &amp; Kỹ Thuật</h3>
+                            <span class="text-xs font-mono text-slate-400">Nguồn bức xạ chuẩn • Nhiệt đồng vị • Khử tĩnh điện</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+                            <strong class="text-cherenkov-glow block mb-1">1. Nguồn hạt alpha phòng thí nghiệm &amp; hiệu chuẩn thiết bị đo</strong>
+                            <p class="text-xs sm:text-sm text-slate-400">
+                                Do phát xạ hạt alpha đơn năng lượng cao (~5.3 MeV) với rất ít tia gamma kèm theo, <span class="font-mono text-white">²¹⁰Po</span> được dùng làm nguồn chuẩn trong nghiên cứu vật lý hạt nhân và hiệu chuẩn đầu dò bức xạ alpha (khi kết hợp với Beri, nó từng được dùng làm nguồn neutron (α, n) trong thí nghiệm).
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+                            <strong class="text-radiant-bright block mb-1">2. Nguồn nhiệt đồng vị phóng xạ trên một số thiết bị thám hiểm không gian cũ</strong>
+                            <p class="text-xs sm:text-sm text-slate-400">
+                                Nhờ nhiệt lượng phân rã riêng lớn (~140 W/g) và khối lượng nhẹ, <span class="font-mono text-white">²¹⁰Po</span> từng được sử dụng làm nguồn nhiệt đồng vị phóng xạ (RHU) trên một số tàu thăm dò hoặc xe tự hành không gian đời đầu (như loạt xe tự hành Lunokhod của Liên Xô) để giữ ấm thiết bị trong đêm dài giá lạnh.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+                            <strong class="text-amber-300 block mb-1">3. Thiết bị khử tĩnh điện trong công nghiệp đặc thù</strong>
+                            <p class="text-xs sm:text-sm text-slate-400">
+                                Các thanh khử tĩnh điện chứa lượng cực nhỏ <span class="font-mono text-white">²¹⁰Po</span> kín ion hóa không khí xung quanh để trung hòa điện tích tĩnh trên cuộn giấy, phim nhựa hoặc sợi dệt trong dây chuyền sản xuất chuyên dụng.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bảng đối chiếu trực quan giữa Poloni (Po - 84), Bismuth (Bi - 83) và Teluri (Te - 52) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Đối chiếu nguyên tố liên quan</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Trực Quan: Poloni (Po - 84), Bismuth (Bi - 83) &amp; Teluri (Te - 52)</h3>
+                    <p class="text-slate-400 mt-2 text-sm">
+                        Đối chiếu Poloni với nguyên tố đứng ngay trước trên cùng chu kỳ 6 (<strong>Bismuth</strong>) và nguyên tố cùng nhóm 16 (<strong>Teluri</strong>) để làm nổi bật đặc trưng phóng xạ và hóa học của Po.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto bg-obsidian border border-slate-800 rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-slate-900/90 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-cherenkov-glow font-bold bg-cherenkov/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-cherenkov/20 border border-cherenkov/40 font-mono">84 Po</span>
+                                        Poloni (Nhóm 16, Chu kỳ 6)
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-radiant-bright font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-radiant/20 border border-radiant/40 font-mono">83 Bi</span>
+                                        Bismuth (Nhóm 15, Chu kỳ 6)
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-amber-300 font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-amber-400/20 border border-amber-400/40 font-mono">52 Te</span>
+                                        Teluri (Nhóm 16, Chu kỳ 5)
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu hình electron</td>
+                                <td class="py-3.5 px-5 font-mono text-cherenkov-glow font-semibold bg-cherenkov/5">[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Kr] 4d¹⁰ 5s² 5p⁴</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Phân loại &amp; Tính chất hạt nhân</td>
+                                <td class="py-3.5 px-5 text-white bg-cherenkov/5">Á kim <strong>phóng xạ mạnh</strong> (phát xạ α, T₁/₂ của ²¹⁰Po là 138.4 ngày)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Kim loại nặng; ²⁰⁹Bi có chu kỳ bán rã α cực dài (~1.9 × 10¹⁹ năm), thực tế ổn định</td>
+                                <td class="py-3.5 px-5 text-slate-300">Á kim giòn; có nhiều đồng vị bền (như ¹²⁸Te, ¹³⁰Te) trong tự nhiên</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu trúc tinh thể thường</td>
+                                <td class="py-3.5 px-5 text-cherenkov-glow bg-cherenkov/5">Lập phương đơn giản (α-Po)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Mặt thoi (Rhombohedral)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Lục giác (Hexagonal)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Nhiệt độ nóng chảy / sôi</td>
+                                <td class="py-3.5 px-5 font-mono text-white bg-cherenkov/5">254 °C / 962 °C</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">271.4 °C / 1564 °C</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">449.5 °C / 988 °C</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Đặc trưng ứng dụng</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-cherenkov/5">Nguồn hạt α phòng thí nghiệm, nguồn nhiệt đồng vị đặc thù, khử tĩnh điện</td>
+                                <td class="py-3.5 px-5 text-slate-300">Dược phẩm tiêu hóa, mỹ phẩm ánh ngọc trai, hợp kim nóng chảy thấp, thay thế chì</td>
+                                <td class="py-3.5 px-5 text-slate-300">Vật liệu nhiệt điện (Bi₂Te₃), pin mặt trời CdTe, hợp kim luyện kim</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Khung an toàn & kiểm soát phóng xạ -->
+            <div class="bg-gradient-to-r from-red-950/55 via-slate-900 to-obsidian border border-red-500/40 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <i data-lucide="radiation" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-3 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-xl font-bold text-white">An Toàn &amp; Kiểm Soát Phóng Xạ (<sup>210</sup>Po)</h3>
+                            <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30">Độc tính phóng xạ cực cao</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-red-300">²¹⁰Po</strong> có hoạt độ phóng xạ riêng cực lớn (~166 Ci/g) và gây nguy hiểm đặc biệt nghiêm trọng nếu xâm nhập vào cơ thể qua đường hô hấp, đường tiêu hóa hoặc vết thương hở do hạt alpha ~5.3 MeV gây tổn thương ion hóa dày đặc lên mô và cơ quan nội tạng. Trang web này phục vụ mục đích <strong class="text-white">giáo dục khoa học và mô phỏng vật lý – hóa học</strong>, phân biệt rõ kiến thức nghiên cứu hạt nhân với các hành vi gây hại hay vi phạm quy định an toàn phóng xạ.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1 text-xs sm:text-sm">
+                            <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4">
+                                <strong class="text-cherenkov-glow block mb-1">1. Tủ thao tác găng tay kín (Glovebox)</strong>
+                                <p class="text-slate-400">Trong nghiên cứu hạt nhân chuyên dụng, mẫu Poloni chỉ được xử lý trong tủ găng tay duy trì áp suất âm và hệ thống lọc khí HEPA/than hoạt tính để ngăn phát tán sol khí hoặc hơi phóng xạ.</p>
+                            </div>
+                            <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4">
+                                <strong class="text-radiant-bright block mb-1">2. Giám sát nhiễm bẩn bề mặt &amp; liều kế</strong>
+                                <p class="text-slate-400">Nhân sự bắt buộc sử dụng đồ bảo hộ chuyên dụng, kiểm tra nhiễm bẩn alpha thường xuyên bằng thiết bị đo nhấp nháy/ion hóa và tuân thủ quy trình quản lý chất thải phóng xạ cấp phép.</p>
+                            </div>
+                            <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4">
+                                <strong class="text-amber-300 block mb-1">3. Kiểm soát nguồn gốc &amp; pháp lý</strong>
+                                <p class="text-slate-400">Mọi hoạt động sở hữu, vận chuyển và sử dụng đồng vị phóng xạ như ²¹⁰Po đều chịu sự quản lý nghiêm ngặt của cơ quan an toàn bức xạ và hạt nhân theo quy định pháp luật hiện hành.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-cherenkov/15 border border-cherenkov/40 font-mono font-bold text-cherenkov-glow text-xs">84 Po</span>
+                <span>Tài liệu khoa học tương tác về Nguyên tố Poloni (Polonium)</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Số liệu hạt nhân &amp; bảng tuần hoàn chuẩn hóa • Mô phỏng 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 Hệ thống mô phỏng HTML5 Canvas -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ============================================================
+        // PHẦN 1: MÔ PHỎNG NGUYÊN TỬ BOHR 2D & PHÂN RÃ ALPHA (210Po -> 206Pb + α)
+        // ============================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        const shellsData = [
+            {
+                name: 'Lớp K (n=1)',
+                electrons: 2,
+                subshells: '1s²',
+                color: '#38bdf8',
+                speed: 1.55,
+                role: 'Lớp vỏ trong cùng gồm 2 electron 1s² liên kết chặt chẽ nhất với hạt nhân, không trực tiếp tham gia liên kết hóa học.'
+            },
+            {
+                name: 'Lớp L (n=2)',
+                electrons: 8,
+                subshells: '2s² 2p⁶',
+                color: '#2dd4bf',
+                speed: -1.15,
+                role: 'Lớp vỏ bão hòa 8 electron đóng vai trò lõi bên trong và tạo hiệu ứng chắn một phần điện tích hạt nhân.'
+            },
+            {
+                name: 'Lớp M (n=3)',
+                electrons: 18,
+                subshells: '3s² 3p⁶ 3d¹⁰',
+                color: '#818cf8',
+                speed: 0.90,
+                role: 'Lớp vỏ bão hòa 18 electron hoàn chỉnh phân lớp d ở chu kỳ 4, góp phần ổn định cấu trúc lớp vỏ của nguyên tử nặng.'
+            },
+            {
+                name: 'Lớp N (n=4)',
+                electrons: 32,
+                subshells: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',
+                color: '#facc15',
+                speed: -0.70,
+                role: 'Lớp vỏ chứa đầy đủ 32 electron (bao gồm cả phân lớp 4f¹⁴ của họ Lantan), đặc trưng cho các nguyên tố chu kỳ 6.'
+            },
+            {
+                name: 'Lớp O (n=5)',
+                electrons: 18,
+                subshells: '5s² 5p⁶ 5d¹⁰',
+                color: '#c084fc',
+                speed: 0.55,
+                role: 'Lớp vỏ áp chót gồm 18 electron nằm giữa lớp lõi 4f¹⁴ và lớp hóa trị ngoài cùng 6s² 6p⁴.'
+            },
+            {
+                name: 'Lớp P (n=6 • Hóa trị)',
+                electrons: 6,
+                subshells: '6s² 6p⁴',
+                color: '#38bdf8',
+                speed: -0.42,
+                role: 'Giống các nguyên tố nhóm 16 (O, S, Se, Te), Poloni có 6 electron hóa trị dễ tạo hợp chất số oxi hóa -2, +2, +4, +6 (như polonua Po²⁻, đioxit PoO₂, tetraclorua PoCl₄).'
+            }
+        ];
+
+        let isAtomPlaying = true;
+        let atomSpeedMultiplier = 1.0;
+        let selectedShellIndex = -1;
+        let lastAtomTime = 0;
+        let shellAngles = shellsData.map((_, i) => i * 0.85);
+
+        // Trạng thái phân rã alpha: false = 210Po (84p, 126n), true = đã phóng hạt alpha -> 206Pb (82p, 124n)
+        let hasDecayedAlpha = false;
+        let alphaParticle = null; // { x, y, vx, vy, trail: [] }
+        let cherenkovRing = { radius: 0, alpha: 0 };
+
+        // Tạo 84 proton & 126 neutron cho mô hình hạt nhân (vẽ đại diện 64 nucleon để rõ nét)
+        const nucleons = [];
+        const visualNucleonCount = 64;
+        for (let i = 0; i < visualNucleonCount; i++) {
+            const r = Math.sqrt(i / visualNucleonCount) * 15;
+            const theta = i * 2.39996;
+            nucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 26 // Tỷ lệ trực quan proton / neutron
+            });
+        }
+
+        const shellListContainer = document.getElementById('shell-list');
+        const shellChemRole = document.getElementById('shell-chem-role');
+        const atomStatusTitle = document.getElementById('atom-status-title');
+        const atomStatusDesc = document.getElementById('atom-status-desc');
+        const alphaDecayBtn = document.getElementById('alphaDecayBtn');
+        const alphaDecayBtnText = document.getElementById('alphaDecayBtnText');
+
+        const nucleusHeading = document.getElementById('nucleus-heading');
+        const nucleusBadge = document.getElementById('nucleus-badge');
+        const protonCountDisplay = document.getElementById('proton-count-display');
+        const protonSubDisplay = document.getElementById('proton-sub-display');
+        const neutronCountDisplay = document.getElementById('neutron-count-display');
+        const neutronSubDisplay = document.getElementById('neutron-sub-display');
+
+        function renderShellButtons() {
+            shellListContainer.innerHTML = '';
+            shellsData.forEach((shell, idx) => {
+                const isSelected = selectedShellIndex === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl border text-left transition-all ${
+                    isSelected
+                        ? 'bg-slate-800 border-cherenkov shadow-md'
+                        : 'bg-slate-900/75 border-slate-800 hover:border-slate-700 hover:bg-slate-900'
+                }`;
+
+                const shortLabel = shell.name.split(' ')[1]; // K, L, M, N, O, P
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 6px ${shell.color}"></span>
+                        <span class="text-xs font-bold text-white">Lớp ${shortLabel}</span>
+                    </div>
+                    <span class="font-mono text-xs font-bold text-cherenkov-glow">${shell.electrons} e⁻</span>
+                `;
+
+                btn.addEventListener('click', () => {
+                    selectShell(selectedShellIndex === idx ? -1 : idx);
+                });
+
+                shellListContainer.appendChild(btn);
+            });
+        }
+
+        function selectShell(idx) {
+            selectedShellIndex = idx;
+            renderShellButtons();
+            if (idx === -1) {
+                shellChemRole.innerHTML = `<strong class="text-cherenkov-glow block mb-1">${shellsData[5].name} — ${shellsData[5].electrons} electron (<span class="font-mono">${shellsData[5].subshells}</span>):</strong>${shellsData[5].role}`;
+            } else {
+                const s = shellsData[idx];
+                shellChemRole.innerHTML = `<strong class="text-cherenkov-glow block mb-1">${s.name} — ${s.electrons} electron (<span class="font-mono">${s.subshells}</span>):</strong>${s.role}`;
+            }
+        }
+
+        function syncNucleusUI() {
+            if (!hasDecayedAlpha) {
+                nucleusHeading.textContent = 'Hạt nhân ²¹⁰Po';
+                nucleusBadge.textContent = 'Z = 84 • A = 210';
+                nucleusBadge.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-cherenkov/15 text-cherenkov-glow border border-cherenkov/30';
+                protonCountDisplay.textContent = '84';
+                protonSubDisplay.textContent = 'Điện tích hạt nhân +84';
+                neutronCountDisplay.textContent = '126';
+                neutronSubDisplay.textContent = 'Tổng nucleon = 210';
+                atomStatusTitle.textContent = 'Hạt nhân mẹ ²¹⁰Po (84 p⁺, 126 n⁰) • 84 e⁻';
+                atomStatusDesc.textContent = '6 lớp vỏ: K(2), L(8), M(18), N(32), O(18), P(6)';
+                alphaDecayBtnText.textContent = 'Phân rã Alpha (²¹⁰Po → ²⁰⁶Pb + α)';
+            } else {
+                nucleusHeading.textContent = 'Hạt nhân con ²⁰⁶Pb (Sau phân rã α)';
+                nucleusBadge.textContent = 'Z = 82 • A = 206';
+                nucleusBadge.className = 'text-[11px] font-mono px-2 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35';
+                protonCountDisplay.textContent = '82';
+                protonSubDisplay.textContent = 'Giảm 2 proton (đã bay theo hạt α)';
+                neutronCountDisplay.textContent = '124';
+                neutronSubDisplay.textContent = 'Giảm 2 neutron (tổng 206)';
+                atomStatusTitle.textContent = 'Hạt nhân con ²⁰⁶Pb (82 p⁺, 124 n⁰) + Hạt α (⁴He²⁺)';
+                atomStatusDesc.textContent = 'Năng lượng α ~5.3 MeV • Kèm vệt ion hóa xanh Cherenkov';
+                alphaDecayBtnText.textContent = 'Nạp lại hạt nhân ²¹⁰Po (84 p⁺, 126 n⁰)';
+            }
+        }
+
+        alphaDecayBtn.addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+
+            if (!hasDecayedAlpha) {
+                hasDecayedAlpha = true;
+                const launchAngle = -0.65; // Góc chếch lên trên bên phải
+                const speed = 255;
+                alphaParticle = {
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(launchAngle) * speed,
+                    vy: Math.sin(launchAngle) * speed,
+                    trail: []
+                };
+                cherenkovRing = { radius: 18, alpha: 0.95 };
+            } else {
+                hasDecayedAlpha = false;
+                alphaParticle = null;
+                cherenkovRing = { radius: 0, alpha: 0 };
+            }
+            syncNucleusUI();
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastAtomTime) lastAtomTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastAtomTime) / 1000);
+            lastAtomTime = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(26, maxRadius * 0.18);
+            const ringStep = (maxRadius - innerStart) / (shellsData.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Lưới tọa độ nền mờ
+            atomCtx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isAtomPlaying) {
+                shellsData.forEach((shell, i) => {
+                    shellAngles[i] += shell.speed * atomSpeedMultiplier * dt;
+                });
+            }
+
+            // Vòng sáng lan tỏa bức xạ Cherenkov / ion hóa khi phân rã alpha
+            if (cherenkovRing.alpha > 0) {
+                cherenkovRing.radius += dt * 210;
+                cherenkovRing.alpha = Math.max(0, cherenkovRing.alpha - dt * 0.78);
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, cherenkovRing.radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(56, 189, 248, ${cherenkovRing.alpha})`;
+                atomCtx.lineWidth = 3.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 6 lớp vỏ quỹ đạo và các electron
+            shellsData.forEach((shell, idx) => {
+                const radius = innerStart + idx * ringStep;
+                const isDimmed = selectedShellIndex !== -1 && selectedShellIndex !== idx;
+                const isHighlighted = selectedShellIndex === idx;
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isHighlighted
+                    ? shell.color
+                    : (isDimmed ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.24)');
+                atomCtx.lineWidth = isHighlighted ? 2.2 : 1.1;
+                atomCtx.stroke();
+
+                const count = shell.electrons;
+                const eRadius = idx === 5 ? 4.0 : (count > 20 ? 2.5 : 3.0);
+
+                for (let e = 0; e < count; e++) {
+                    const theta = shellAngles[idx] + (e * Math.PI * 2) / count;
+                    const ex = cx + Math.cos(theta) * radius;
+                    const ey = cy + Math.sin(theta) * radius;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, isHighlighted ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    atomCtx.fillStyle = isDimmed ? 'rgba(148, 163, 184, 0.22)' : shell.color;
+                    atomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGlow = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+            if (!hasDecayedAlpha) {
+                nucGlow.addColorStop(0, 'rgba(56, 189, 248, 0.65)');
+                nucGlow.addColorStop(0.6, 'rgba(168, 85, 247, 0.25)');
+            } else {
+                nucGlow.addColorStop(0, 'rgba(192, 132, 252, 0.65)');
+                nucGlow.addColorStop(0.6, 'rgba(56, 189, 248, 0.2)');
+            }
+            nucGlow.addColorStop(1, 'rgba(8, 12, 20, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGlow;
+            atomCtx.fill();
+
+            // Vẽ các nucleon trong hạt nhân
+            nucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.88, cy + n.y * 0.88, 2.9, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                atomCtx.fill();
+            });
+
+            // Nhãn hạt nhân hiện tại (210Po -> 206Pb)
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(hasDecayedAlpha ? '²⁰⁶Pb' : '²¹⁰Po', cx, cy);
+
+            // Vẽ hạt alpha (2p + 2n) bay thoát ra kèm vệt ion hóa xanh Cherenkov
+            if (alphaParticle) {
+                alphaParticle.trail.push({ x: alphaParticle.x, y: alphaParticle.y });
+                if (alphaParticle.trail.length > 26) alphaParticle.trail.shift();
+
+                alphaParticle.x += alphaParticle.vx * dt;
+                alphaParticle.y += alphaParticle.vy * dt;
+
+                // Vẽ vệt ion hóa xanh bức xạ Cherenkov
+                for (let t = 0; t < alphaParticle.trail.length; t++) {
+                    const pt = alphaParticle.trail[t];
+                    const ratio = (t + 1) / alphaParticle.trail.length;
+                    atomCtx.beginPath();
+                    atomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    atomCtx.fillStyle = `rgba(56, 189, 248, ${ratio * 0.55})`;
+                    atomCtx.fill();
+                }
+
+                // Vẽ cụm hạt alpha (2 proton đỏ + 2 neutron trắng)
+                const ax = alphaParticle.x;
+                const ay = alphaParticle.y;
+                const offsets = [
+                    { dx: -3.5, dy: -3.5, p: true },
+                    { dx: 3.5,  dy: 3.5,  p: true },
+                    { dx: 3.5,  dy: -3.5, p: false },
+                    { dx: -3.5, dy: 3.5,  p: false }
+                ];
+
+                // Quầng sáng quanh hạt alpha
+                const alphaGlow = atomCtx.createRadialGradient(ax, ay, 1, ax, ay, 16);
+                alphaGlow.addColorStop(0, 'rgba(125, 211, 252, 0.85)');
+                alphaGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                atomCtx.beginPath();
+                atomCtx.arc(ax, ay, 16, 0, Math.PI * 2);
+                atomCtx.fillStyle = alphaGlow;
+                atomCtx.fill();
+
+                offsets.forEach(o => {
+                    atomCtx.beginPath();
+                    atomCtx.arc(ax + o.dx, ay + o.dy, 3.2, 0, Math.PI * 2);
+                    atomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                    atomCtx.fill();
+                });
+
+                atomCtx.fillStyle = '#7dd3fc';
+                atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                atomCtx.textAlign = 'left';
+                atomCtx.fillText('α (⁴He²⁺ ~5.3 MeV)', Math.min(width - 135, ax + 12), Math.max(20, ay - 10));
+
+                // Lặp lại vệt chuyển động mượt nếu hạt alpha đi ra khỏi mép Canvas
+                if (ax > width + 30 || ay < -30 || ax < -30 || ay > height + 30) {
+                    alphaParticle.x = cx;
+                    alphaParticle.y = cy;
+                    alphaParticle.trail = [];
+                }
+            }
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Nhấp trực tiếp lên quỹ đạo trên Canvas để chọn lớp
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(26, maxRadius * 0.18);
+            const ringStep = (maxRadius - innerStart) / (shellsData.length - 1);
+
+            let closestIdx = -1;
+            let minDiff = 16;
+            shellsData.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closestIdx = idx;
+                }
+            });
+
+            selectShell(closestIdx === selectedShellIndex ? -1 : closestIdx);
+        });
+
+        const toggleAtomAnimBtn = document.getElementById('toggleAtomAnimBtn');
+        const resetShellSelectBtn = document.getElementById('resetShellSelectBtn');
+        const atomSpeedRange = document.getElementById('atomSpeedRange');
+        const atomSpeedValue = document.getElementById('atomSpeedValue');
+
+        toggleAtomAnimBtn.addEventListener('click', () => {
+            isAtomPlaying = !isAtomPlaying;
+            toggleAtomAnimBtn.innerHTML = isAtomPlaying
+                ? `<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>`
+                : `<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>`;
+            lucide.createIcons();
+        });
+
+        resetShellSelectBtn.addEventListener('click', () => selectShell(-1));
+
+        atomSpeedRange.addEventListener('input', (e) => {
+            atomSpeedMultiplier = parseFloat(e.target.value);
+            atomSpeedValue.textContent = atomSpeedMultiplier.toFixed(1) + 'x';
+        });
+
+        // ============================================================
+        // PHẦN 2: CHUYỂN ĐỔI 2 CHẾ ĐỘ PHÒNG THÍ NGHIỆM ẢO
+        // ============================================================
+        const modeShieldBtn = document.getElementById('modeShieldBtn');
+        const modeDecayCurveBtn = document.getElementById('modeDecayCurveBtn');
+        const panelShieldLab = document.getElementById('panel-shield-lab');
+        const panelDecayLab = document.getElementById('panel-decay-lab');
+
+        modeShieldBtn.addEventListener('click', () => {
+            panelShieldLab.classList.remove('hidden');
+            panelDecayLab.classList.add('hidden');
+            modeShieldBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cherenkov-deep to-cherenkov text-slate-950 shadow-md transition-all flex items-center gap-2';
+            modeDecayCurveBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeShieldCanvas();
+        });
+
+        modeDecayCurveBtn.addEventListener('click', () => {
+            panelDecayLab.classList.remove('hidden');
+            panelShieldLab.classList.add('hidden');
+            modeDecayCurveBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cherenkov-deep to-cherenkov text-slate-950 shadow-md transition-all flex items-center gap-2';
+            modeShieldBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeDecayCanvas();
+        });
+
+        // ============================================================
+        // CHẾ ĐỘ 1: TƯƠNG TÁC & CHE CHẮN BỨC XẠ ALPHA (210Po)
+        // ============================================================
+        const shieldCanvas = document.getElementById('shieldCanvas');
+        const shieldCtx = shieldCanvas.getContext('2d');
+        const shieldWrapper = document.getElementById('shield-canvas-wrapper');
+
+        const shieldOptionBtns = document.querySelectorAll('.shield-option-btn');
+        const shieldActiveName = document.getElementById('shield-active-name');
+        const detectorRateLabel = document.getElementById('detector-rate-label');
+
+        let currentShield = 'none'; // none | paper | skin | aluminum
+        let alphaStream = [];
+        let stoppedSparks = [];
+        let detectorPulse = 0;
+        let lastShieldTime = 0;
+
+        const shieldMeta = {
+            none:     { title: 'Không có vật chắn', rate: '100% (Phát hiện hạt α ~5.3 MeV)', rateClass: 'font-mono text-cherenkov-glow' },
+            paper:    { title: 'Tờ giấy mỏng (~0.1 mm)', rate: '0% (Bị chặn đứng hoàn toàn trên giấy)', rateClass: 'font-mono text-emerald-400' },
+            skin:     { title: 'Lớp da sừng ngoài (~0.07 mm)', rate: '0% (Bị chặn ngoài; nguy hiểm nếu nuốt/hít)', rateClass: 'font-mono text-amber-300' },
+            aluminum: { title: 'Tấm nhôm mỏng (~0.5 mm)', rate: '0% (Bị chặn đứng & hấp thụ năng lượng)', rateClass: 'font-mono text-emerald-400' }
+        };
+
+        shieldOptionBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentShield = btn.getAttribute('data-shield');
+                shieldOptionBtns.forEach(b => {
+                    b.className = 'shield-option-btn px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-left transition-all';
+                });
+                btn.className = 'shield-option-btn px-3 py-2.5 rounded-xl bg-cherenkov/20 border border-cherenkov text-left transition-all';
+
+                const meta = shieldMeta[currentShield];
+                shieldActiveName.textContent = meta.title;
+                detectorRateLabel.textContent = meta.rate;
+                detectorRateLabel.className = meta.rateClass;
+            });
+        });
+
+        function resizeShieldCanvas() {
+            const rect = shieldWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            shieldCanvas.width = rect.width * dpr;
+            shieldCanvas.height = rect.height * dpr;
+            shieldCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawShieldLab(timestamp) {
+            if (!lastShieldTime) lastShieldTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastShieldTime) / 1000);
+            lastShieldTime = timestamp;
+
+            if (!panelShieldLab.classList.contains('hidden')) {
+                const width = shieldWrapper.clientWidth;
+                const height = shieldWrapper.clientHeight;
+                shieldCtx.clearRect(0, 0, width, height);
+
+                const midY = height * 0.56;
+                const sourceX = width * 0.14;
+                const shieldX = width * 0.52;
+                const detectorX = width * 0.85;
+
+                // Sinh hạt alpha mới từ nguồn 210Po
+                if (Math.random() < dt * 14) {
+                    alphaStream.push({
+                        x: sourceX + 24,
+                        y: midY + (Math.random() - 0.5) * 34,
+                        vx: 195 + Math.random() * 35,
+                        vy: (Math.random() - 0.5) * 14
+                    });
+                }
+
+                // Cập nhật hạt alpha
+                for (let i = alphaStream.length - 1; i >= 0; i--) {
+                    const a = alphaStream[i];
+                    a.x += a.vx * dt;
+                    a.y += a.vy * dt;
+
+                    // Va chạm với vật liệu chắn (nếu có chọn vật chắn)
+                    if (currentShield !== 'none' && a.x >= shieldX - 6 && a.x <= shieldX + 10) {
+                        for (let s = 0; s < 5; s++) {
+                            stoppedSparks.push({
+                                x: shieldX - 4,
+                                y: a.y,
+                                vx: -30 - Math.random() * 65,
+                                vy: (Math.random() - 0.5) * 80,
+                                life: 1.0
+                            });
+                        }
+                        alphaStream.splice(i, 1);
+                        continue;
+                    }
+
+                    // Chạm tới đầu dò bức xạ bên phải
+                    if (a.x >= detectorX - 18) {
+                        detectorPulse = 1.0;
+                        alphaStream.splice(i, 1);
+                        continue;
+                    }
+
+                    if (a.x > width + 20) {
+                        alphaStream.splice(i, 1);
+                    }
+                }
+
+                // Vẽ vệt chùm bức xạ & hạt alpha
+                alphaStream.forEach(a => {
+                    // Vệt xanh bức xạ Cherenkov / ion hóa
+                    const grad = shieldCtx.createLinearGradient(a.x - 24, a.y, a.x, a.y);
+                    grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0.65)');
+                    shieldCtx.strokeStyle = grad;
+                    shieldCtx.lineWidth = 3;
+                    shieldCtx.beginPath();
+                    shieldCtx.moveTo(a.x - 24, a.y);
+                    shieldCtx.lineTo(a.x, a.y);
+                    shieldCtx.stroke();
+
+                    // Hạt alpha
+                    shieldCtx.beginPath();
+                    shieldCtx.arc(a.x, a.y, 4, 0, Math.PI * 2);
+                    shieldCtx.fillStyle = '#e0f2fe';
+                    shieldCtx.fill();
+                });
+
+                // Tia sáng hấp thụ năng lượng trên bề mặt vật chắn
+                for (let i = stoppedSparks.length - 1; i >= 0; i--) {
+                    const sp = stoppedSparks[i];
+                    sp.x += sp.vx * dt;
+                    sp.y += sp.vy * dt;
+                    sp.life -= dt * 2.5;
+                    if (sp.life <= 0) {
+                        stoppedSparks.splice(i, 1);
+                        continue;
+                    }
+                    shieldCtx.beginPath();
+                    shieldCtx.arc(sp.x, sp.y, 2.5, 0, Math.PI * 2);
+                    shieldCtx.fillStyle = `rgba(192, 132, 252, ${sp.life})`;
+                    shieldCtx.fill();
+                }
+
+                // Vẽ vật liệu chắn ở giữa
+                if (currentShield !== 'none') {
+                    const barH = Math.min(180, height * 0.44);
+                    const barY = midY - barH / 2;
+                    let fillStyle = '#e2e8f0';
+                    let label = 'Giấy';
+
+                    if (currentShield === 'paper') {
+                        fillStyle = '#f8fafc';
+                        label = 'Tờ giấy';
+                    } else if (currentShield === 'skin') {
+                        fillStyle = '#f59e0b';
+                        label = 'Da sừng';
+                    } else if (currentShield === 'aluminum') {
+                        fillStyle = '#94a3b8';
+                        label = 'Nhôm (Al)';
+                    }
+
+                    shieldCtx.fillStyle = fillStyle;
+                    shieldCtx.beginPath();
+                    shieldCtx.roundRect(shieldX - 5, barY, 10, barH, 4);
+                    shieldCtx.fill();
+
+                    shieldCtx.fillStyle = '#cbd5e1';
+                    shieldCtx.font = 'bold 11px "Inter", sans-serif';
+                    shieldCtx.textAlign = 'center';
+                    shieldCtx.fillText(label, shieldX, barY - 10);
+                }
+
+                // Vẽ nguồn ²¹⁰Po bên trái
+                shieldCtx.fillStyle = '#1e293b';
+                shieldCtx.strokeStyle = '#38bdf8';
+                shieldCtx.lineWidth = 2;
+                shieldCtx.beginPath();
+                shieldCtx.roundRect(sourceX - 20, midY - 34, 40, 68, 8);
+                shieldCtx.fill();
+                shieldCtx.stroke();
+
+                shieldCtx.fillStyle = '#7dd3fc';
+                shieldCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                shieldCtx.textAlign = 'center';
+                shieldCtx.fillText('²¹⁰Po', sourceX, midY + 4);
+                shieldCtx.font = '10px "Inter", sans-serif';
+                shieldCtx.fillStyle = '#94a3b8';
+                shieldCtx.fillText('Nguồn α', sourceX, midY + 50);
+
+                // Vẽ đầu dò bức xạ bên phải
+                detectorPulse = Math.max(0, detectorPulse - dt * 3.5);
+                shieldCtx.fillStyle = detectorPulse > 0.1 ? 'rgba(56, 189, 248, 0.25)' : '#0f172a';
+                shieldCtx.strokeStyle = detectorPulse > 0.1 ? '#38bdf8' : '#64748b';
+                shieldCtx.lineWidth = 2;
+                shieldCtx.beginPath();
+                shieldCtx.roundRect(detectorX - 18, midY - 42, 46, 84, 10);
+                shieldCtx.fill();
+                shieldCtx.stroke();
+
+                // Đèn báo tín hiệu trên đầu dò
+                shieldCtx.beginPath();
+                shieldCtx.arc(detectorX + 5, midY - 22, 5, 0, Math.PI * 2);
+                shieldCtx.fillStyle = detectorPulse > 0.1 ? '#38bdf8' : '#334155';
+                shieldCtx.fill();
+
+                shieldCtx.fillStyle = '#e2e8f0';
+                shieldCtx.font = 'bold 10px "JetBrains Mono", monospace';
+                shieldCtx.textAlign = 'center';
+                shieldCtx.fillText('ĐẦU DÒ', detectorX + 5, midY + 6);
+                shieldCtx.font = '10px "Inter", sans-serif';
+                shieldCtx.fillStyle = '#94a3b8';
+                shieldCtx.fillText(currentShield === 'none' ? 'Có tín hiệu α' : 'Không tín hiệu', detectorX + 5, midY + 56);
+            }
+
+            requestAnimationFrame(drawShieldLab);
+        }
+
+        // ============================================================
+        // CHẾ ĐỘ 2: ĐƯỜNG CONG CHU KỲ BÁN RÃ (T1/2 = 138.4 NGÀY)
+        // ============================================================
+        const decayCanvas = document.getElementById('decayCanvas');
+        const decayCtx = decayCanvas.getContext('2d');
+        const decayWrapper = document.getElementById('decay-canvas-wrapper');
+
+        const halfLifeSlider = document.getElementById('halfLifeSlider');
+        const halfLifeValue = document.getElementById('halfLifeValue');
+        const elapsedDaysLabel = document.getElementById('elapsedDaysLabel');
+        const cycleStepBtns = document.querySelectorAll('.cycle-step-btn');
+
+        const poRemainingPct = document.getElementById('po-remaining-pct');
+        const poRemainingMass = document.getElementById('po-remaining-mass');
+        const pbAccumulatedPct = document.getElementById('pb-accumulated-pct');
+        const decayHeatOutput = document.getElementById('decay-heat-output');
+
+        const HALF_LIFE_DAYS = 138.376;
+        let currentCycles = 1.0;
+
+        function updateDecayUI(cycles) {
+            currentCycles = cycles;
+            const days = (cycles * HALF_LIFE_DAYS).toFixed(1);
+            const remFraction = Math.pow(0.5, cycles);
+            const remPct = (remFraction * 100).toFixed(1);
+            const accPct = ((1 - remFraction) * 100).toFixed(1);
+            const heatWatts = (140 * remFraction).toFixed(1);
+
+            halfLifeValue.textContent = `${cycles.toFixed(1)} chu kỳ (${days} ngày)`;
+            elapsedDaysLabel.textContent = `Thời gian trôi qua: ${days} ngày`;
+            poRemainingPct.textContent = `${remPct}%`;
+            poRemainingMass.textContent = `${remFraction.toFixed(3)} g / 1.000 g`;
+            pbAccumulatedPct.textContent = `${accPct}%`;
+            decayHeatOutput.textContent = `~${heatWatts} W`;
+
+            renderDecayChart();
+        }
+
+        halfLifeSlider.addEventListener('input', (e) => {
+            updateDecayUI(parseFloat(e.target.value));
+        });
+
+        cycleStepBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const c = parseFloat(btn.getAttribute('data-cycles'));
+                halfLifeSlider.value = c;
+                updateDecayUI(c);
+            });
+        });
+
+        function resizeDecayCanvas() {
+            const rect = decayWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            decayCanvas.width = rect.width * dpr;
+            decayCanvas.height = rect.height * dpr;
+            decayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderDecayChart();
+        }
+
+        function renderDecayChart() {
+            const width = decayWrapper.clientWidth;
+            const height = decayWrapper.clientHeight;
+            if (width === 0 || height === 0) return;
+
+            decayCtx.clearRect(0, 0, width, height);
+
+            const padL = 48;
+            const padR = 24;
+            const padT = 36;
+            const padB = 46;
+            const plotW = width - padL - padR;
+            const plotH = height - padT - padB;
+
+            // Vẽ lưới ngang 0%, 25%, 50%, 75%, 100%
+            decayCtx.font = '10px "JetBrains Mono", monospace';
+            decayCtx.textAlign = 'right';
+            decayCtx.textBaseline = 'middle';
+
+            for (let p = 0; p <= 100; p += 25) {
+                const y = padT + plotH - (p / 100) * plotH;
+                decayCtx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+                decayCtx.lineWidth = 1;
+                decayCtx.beginPath();
+                decayCtx.moveTo(padL, y);
+                decayCtx.lineTo(padL + plotW, y);
+                decayCtx.stroke();
+
+                decayCtx.fillStyle = '#94a3b8';
+                decayCtx.fillText(`${p}%`, padL - 8, y);
+            }
+
+            // Vẽ các mốc chu kỳ bán rã 0 -> 4 trên trục hoành
+            decayCtx.textAlign = 'center';
+            decayCtx.textBaseline = 'top';
+            for (let c = 0; c <= 4; c++) {
+                const x = padL + (c / 4) * plotW;
+                decayCtx.fillStyle = '#94a3b8';
+                decayCtx.fillText(`${c} T₁/₂`, x, padT + plotH + 8);
+            }
+
+            // Vẽ đường cong 210Po còn lại (màu xanh Cherenkov)
+            decayCtx.beginPath();
+            for (let step = 0; step <= 80; step++) {
+                const cyc = (step / 80) * 4;
+                const val = Math.pow(0.5, cyc);
+                const x = padL + (cyc / 4) * plotW;
+                const y = padT + plotH - val * plotH;
+                if (step === 0) decayCtx.moveTo(x, y);
+                else decayCtx.lineTo(x, y);
+            }
+            decayCtx.strokeStyle = '#38bdf8';
+            decayCtx.lineWidth = 3;
+            decayCtx.stroke();
+
+            // Vẽ đường cong 206Pb tích lũy (màu tím bức xạ)
+            decayCtx.beginPath();
+            for (let step = 0; step <= 80; step++) {
+                const cyc = (step / 80) * 4;
+                const val = 1 - Math.pow(0.5, cyc);
+                const x = padL + (cyc / 4) * plotW;
+                const y = padT + plotH - val * plotH;
+                if (step === 0) decayCtx.moveTo(x, y);
+                else decayCtx.lineTo(x, y);
+            }
+            decayCtx.strokeStyle = '#c084fc';
+            decayCtx.lineWidth = 2.5;
+            decayCtx.stroke();
+
+            // Đường gióng dọc tại vị trí chu kỳ đang chọn
+            const selX = padL + (currentCycles / 4) * plotW;
+            const remVal = Math.pow(0.5, currentCycles);
+            const accVal = 1 - remVal;
+            const poY = padT + plotH - remVal * plotH;
+            const pbY = padT + plotH - accVal * plotH;
+
+            decayCtx.save();
+            decayCtx.setLineDash([4, 4]);
+            decayCtx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            decayCtx.lineWidth = 1.2;
+            decayCtx.beginPath();
+            decayCtx.moveTo(selX, padT);
+            decayCtx.lineTo(selX, padT + plotH);
+            decayCtx.stroke();
+            decayCtx.restore();
+
+            // Điểm đánh dấu trên 2 đường cong
+            decayCtx.beginPath();
+            decayCtx.arc(selX, poY, 6, 0, Math.PI * 2);
+            decayCtx.fillStyle = '#38bdf8';
+            decayCtx.fill();
+
+            decayCtx.beginPath();
+            decayCtx.arc(selX, pbY, 6, 0, Math.PI * 2);
+            decayCtx.fillStyle = '#c084fc';
+            decayCtx.fill();
+
+            // Chú thích 2 đường cong phía trên biểu đồ
+            decayCtx.font = 'bold 11px "Inter", sans-serif';
+            decayCtx.textAlign = 'left';
+            decayCtx.fillStyle = '#38bdf8';
+            decayCtx.fillText('— ²¹⁰Po còn lại', padL, 14);
+            decayCtx.fillStyle = '#c084fc';
+            decayCtx.fillText('— ²⁰⁶Pb tích lũy', padL + 125, 14);
+        }
+
+        // Xử lý thay đổi kích thước màn hình đồng bộ
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizeShieldCanvas();
+            resizeDecayCanvas();
+        });
+
+        // Khởi chạy toàn bộ trang web & mô phỏng sau khi tải hoàn tất
+        window.onload = function () {
+            renderShellButtons();
+            syncNucleusUI();
+            resizeAtomCanvas();
+            resizeShieldCanvas();
+            resizeDecayCanvas();
+            updateDecayUI(currentCycles);
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawShieldLab);
+        };
+    </script>
+</body>
+</html>
